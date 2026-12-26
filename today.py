@@ -1,5 +1,4 @@
 import datetime
-from dateutil import relativedelta
 import requests
 import os
 from lxml import etree
@@ -18,27 +17,6 @@ USER_NAME = os.environ['USER_NAME'] # 'olliefrost'
 # A bare 'owner' entry (no slash) skips every repo under that user/org.
 EXCLUDED_REPOS = {r.strip() for r in os.environ.get('EXCLUDED_REPOS', '').split(',') if r.strip()}
 QUERY_COUNT = {'user_getter': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
-
-
-def daily_readme(birthday):
-    """
-    Returns my age in years
-    e.g. 'XX years'
-    """
-    diff = relativedelta.relativedelta(datetime.datetime.today(), birthday)
-    return '{} {}'.format(diff.years, 'year' + format_plural(diff.years))
-
-
-def format_plural(unit):
-    """
-    Returns a properly formatted number
-    e.g.
-    'day' + format_plural(diff.days) == 5
-    >>> '5 days'
-    'day' + format_plural(diff.days) == 1
-    >>> '1 day'
-    """
-    return 's' if unit != 1 else ''
 
 
 def cache_filename():
@@ -271,55 +249,18 @@ def force_close_file(data, cache_comment):
     print('There was an error while writing to the cache file. The file,', filename, 'has had the partial data saved and closed.')
 
 
-def svg_overwrite(filename, age_data, commit_data, loc_data):
+def svg_overwrite(filename, commit_data, loc_data):
     """
-    Parse SVG files and update elements with my age, commits, and lines written
+    Parse SVG files and update the stats elements with current values
     """
     tree = etree.parse(filename)
     root = tree.getroot()
-    justify_format(root, 'age_data', age_data, 75)
-    justify_format(root, 'commit_data', commit_data, 73)
-    # loc_add and loc_del sit after the loc_data leader on the same line, so their digit
-    # counts eat into how much padding loc_data needs to still land the line on column 86.
+    find_and_replace(root, 'commit_data', f'{commit_data:,}')
     loc_add, loc_del, loc_total = loc_data
-    loc_del_length = 10
-    fixed_suffix = 3 + len(loc_add) + 2 + 2 + dot_string_length(loc_del_length, len(loc_del)) + len(loc_del) + 2 + 2
-    loc_data_length = 86 - len('. Lines of Code on GitHub:') - fixed_suffix - 2
-    justify_format(root, 'loc_data', loc_total, loc_data_length)
-    justify_format(root, 'loc_add', loc_add)
-    justify_format(root, 'loc_del', loc_del, loc_del_length)
+    find_and_replace(root, 'loc_data', loc_total)
+    find_and_replace(root, 'loc_add', loc_add)
+    find_and_replace(root, 'loc_del', loc_del)
     tree.write(filename, encoding='utf-8', xml_declaration=True)
-
-
-def dot_string_for(length, value_len):
-    """
-    Builds the dot leader string justify_format would emit for a value of value_len
-    against the given target length.
-    """
-    just_len = max(0, length - value_len)
-    if just_len <= 2:
-        dot_map = {0: '', 1: ' ', 2: '. '}
-        return dot_map[just_len]
-    return ' ' + ('.' * just_len) + ' '
-
-
-def dot_string_length(length, value_len):
-    """
-    Length of the dot leader dot_string_for would emit, without building the string.
-    """
-    return len(dot_string_for(length, value_len))
-
-
-def justify_format(root, element_id, new_text, length=0):
-    """
-    Updates and formats the text of the element, and modifes the amount of dots in the previous element to justify the new text on the svg
-    """
-    if isinstance(new_text, int):
-        new_text = f"{'{:,}'.format(new_text)}"
-    new_text = str(new_text)
-    find_and_replace(root, element_id, new_text)
-    dot_string = dot_string_for(length, len(new_text))
-    find_and_replace(root, f"{element_id}_dots", dot_string)
 
 
 def find_and_replace(root, element_id, new_text):
@@ -402,21 +343,19 @@ if __name__ == '__main__':
     user_data, user_time = perf_counter(user_getter, USER_NAME)
     OWNER_ID, acc_date = user_data
     formatter('account data', user_time)
-    age_data, age_time = perf_counter(daily_readme, datetime.datetime(2006, 10, 6))
-    formatter('age calculation', age_time)
     total_loc, loc_time = perf_counter(loc_query, ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'], 7)
     formatter('LOC (cached)', loc_time) if total_loc[-1] else formatter('LOC (no cache)', loc_time)
     commit_data, commit_time = perf_counter(commit_counter, 7)
 
     for index in range(len(total_loc)-1): total_loc[index] = '{:,}'.format(total_loc[index]) # format added, deleted, and total LOC
 
-    svg_overwrite('dark_mode.svg', age_data, commit_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', age_data, commit_data, total_loc[:-1])
+    svg_overwrite('dark_mode.svg', commit_data, total_loc[:-1])
+    svg_overwrite('light_mode.svg', commit_data, total_loc[:-1])
 
     # move cursor to override 'Calculation times:' with 'Total function time:' and the total function time, then move cursor back
-    print('\033[F\033[F\033[F\033[F\033[F\033[F\033[F\033[F',
-        '{:<21}'.format('Total function time:'), '{:>11}'.format('%.4f' % (user_time + age_time + loc_time + commit_time)),
-        ' s \033[E\033[E\033[E\033[E\033[E\033[E\033[E\033[E', sep='')
+    print('\033[F\033[F\033[F\033[F\033[F\033[F\033[F',
+        '{:<21}'.format('Total function time:'), '{:>11}'.format('%.4f' % (user_time + loc_time + commit_time)),
+        ' s \033[E\033[E\033[E\033[E\033[E\033[E\033[E', sep='')
 
     print('Total GitHub GraphQL API calls:', '{:>3}'.format(sum(QUERY_COUNT.values())))
     for funct_name, count in QUERY_COUNT.items(): print('{:<28}'.format('   ' + funct_name + ':'), '{:>6}'.format(count))

@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="880px" height="530px" font-size="16px">
+<svg xmlns="http://www.w3.org/2000/svg" font-family="ConsolasFallback,Consolas,monospace" width="880px" height="460px" font-size="16px">
 <style>
 @font-face {
 src: local('Consolas'), local('Consolas Bold');
@@ -8,37 +8,69 @@ font-display: swap;
 -webkit-size-adjust: 109%;
 size-adjust: 109%;
 }
-.key {fill: #ffa657;}
-.value {fill: #a5d6ff;}
-.addColor {fill: #3fb950;}
-.delColor {fill: #f85149;}
-.cc {fill: #616e7f;}
+.dim {fill: #565f89;}
+.blue {fill: #7aa2f7;}
+.purple {fill: #bb9af7;}
+.orange {fill: #e0af68;}
+.green {fill: #9ece6a;}
+.red {fill: #f7768e;}
 text, tspan {white-space: pre;}
 </style>
-<rect width="880px" height="530px" fill="#161b22" rx="15"/>
-<text x="15" y="30" fill="#c9d1d9">
-<tspan x="15" y="30">ollie@frost</tspan> ——————————————————————————————————————————————————————————————————————————
-<tspan x="15" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ................................................................. </tspan><tspan class="value">Windows, Linux</tspan>
-<tspan x="15" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc" id="age_data_dots"> ................................................................... </tspan><tspan class="value" id="age_data">20 years</tspan>
-<tspan x="15" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ............................................................ </tspan><tspan class="value">desktop-rtx3060ti</tspan>
-<tspan x="15" y="110" class="cc">. </tspan><tspan class="key">Uni</tspan>:<tspan class="cc"> ......................................................... </tspan><tspan class="value">University of Bristol</tspan>
-<tspan x="15" y="130" class="cc">. </tspan><tspan class="key">Course</tspan>:<tspan class="cc"> ............................................. </tspan><tspan class="value">Computer Science w/ AI, Year 2</tspan>
-<tspan x="15" y="150" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .............................................................. </tspan><tspan class="value">VSCode, IntelliJ</tspan>
-<tspan x="15" y="170" class="cc">. </tspan>
-<tspan x="15" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">Python, Java, TypeScript</tspan>
-<tspan x="15" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ........................................... </tspan><tspan class="value">HTML, CSS, SQL, JSON</tspan>
-<tspan x="15" y="230" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ............................................................ </tspan><tspan class="value">English</tspan>
-<tspan x="15" y="250" class="cc">. </tspan>
-<tspan x="15" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>:<tspan class="cc"> ................................................ </tspan><tspan class="value">Tennis, Chess, Gym, Gaming</tspan>
-<tspan x="15" y="290" class="cc">. </tspan>
-<tspan x="15" y="330">- Contact</tspan> ————————————————————————————————————————————————————————————————————————————
-<tspan x="15" y="350" class="cc">. </tspan><tspan class="key">Email</tspan>.<tspan class="key">Work</tspan>:<tspan class="cc"> ....................................................... </tspan><tspan class="value">ollie@ofrost.dev</tspan>
-<tspan x="15" y="370" class="cc">. </tspan><tspan class="key">Website</tspan><tspan class="cc"> ............................................................. </tspan><tspan class="value">www.ofrost.dev</tspan>
-<tspan x="15" y="390" class="cc">. </tspan><tspan class="key">X</tspan>:<tspan class="cc"> ...................................................................... </tspan><tspan class="value">@ofrostdev</tspan>
-<tspan x="15" y="410" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ............................................................... </tspan><tspan class="value">frostollie</tspan>
-<tspan x="15" y="430" class="cc">. </tspan><tspan class="key">Discord</tspan>:<tspan class="cc"> ................................................................ </tspan><tspan class="value">frostollie</tspan>
-<tspan x="15" y="470">- GitHub Stats</tspan> ———————————————————————————————————————————————————————————————————————
-<tspan x="15" y="490" class="cc">. </tspan><tspan class="key">Commmits</tspan>:<tspan class="cc" id="commit_data_dots"> .................................................................... </tspan><tspan class="value" id="commit_data">1,336</tspan>
-<tspan x="15" y="510" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc" id="loc_data_dots"> ..................... </tspan><tspan class="value" id="loc_data">485,977</tspan> ( <tspan class="addColor" id="loc_add">833,137</tspan><tspan class="addColor">++</tspan>, <tspan id="loc_del_dots"> ... </tspan><tspan class="delColor" id="loc_del">347,160</tspan><tspan class="delColor">--</tspan> )
+<rect width="880px" height="460px" fill="#1a1b26" rx="12"/>
+
+<!-- Title bar -->
+<circle cx="20" cy="16" r="6" fill="#f7768e"/>
+<circle cx="40" cy="16" r="6" fill="#e0af68"/>
+<circle cx="60" cy="16" r="6" fill="#9ece6a"/>
+<text x="440" y="20" fill="#565f89" font-size="12" text-anchor="middle" font-family="ConsolasFallback,Consolas,monospace">ollie@frost</text>
+
+<!-- Language bar -->
+<rect x="24" y="340" width="832" height="10" rx="5" fill="#24283b"/>
+<rect x="24" y="340" width="383" height="10" rx="5" fill="#3572A5"/>
+<rect x="407" y="340" width="200" height="10" fill="#b07219"/>
+<rect x="607" y="340" width="141" height="10" fill="#2b7489"/>
+<rect x="748" y="340" width="67" height="10" fill="#dea584"/>
+<rect x="815" y="340" width="41" height="10" rx="5" fill="#565f89"/>
+
+<!-- Content -->
+<text x="24" y="48" fill="#c0caf5">
+
+<tspan x="24" y="48"><tspan class="blue">~</tspan><tspan class="dim"> on </tspan><tspan class="purple">main</tspan><tspan class="dim"> · </tspan><tspan class="orange">cs + ai @ bristol</tspan><tspan class="dim"> · </tspan><tspan class="red">year 2</tspan></tspan>
+<tspan x="24" y="68"><tspan class="green">$</tspan> cat recent.log</tspan>
+
+<tspan x="24" y="98" class="dim">— what i've been working on ——————————————————————————————————————————————————</tspan>
+
+<!-- ===================== EDIT YOUR WORK ENTRIES BELOW ===================== -->
+<!-- Markers: green + = done, orange > = in progress, blue ~ = exploring     -->
+<!-- Each entry is 1-2 lines. Copy/paste or delete pairs to add/remove.      -->
+
+<tspan x="24" y="122">  <tspan class="green">+</tspan> building a transformer from scratch for uni AI coursework</tspan>
+<tspan x="24" y="142" class="dim">    attention heads, positional encoding, the lot</tspan>
+
+<tspan x="24" y="168">  <tspan class="green">+</tspan> chess engine in java with alpha-beta pruning</tspan>
+<tspan x="24" y="188" class="dim">    hitting depth 6 search, working on evaluation tuning</tspan>
+
+<tspan x="24" y="214">  <tspan class="orange">></tspan> rebuilding my portfolio site with next.js</tspan>
+<tspan x="24" y="234" class="dim">    dark mode, project cards, blog section</tspan>
+
+<tspan x="24" y="260">  <tspan class="blue">~</tspan> messing around with rust for advent of code</tspan>
+
+<!-- ===================== END WORK ENTRIES ================================= -->
+
+<tspan x="24" y="296" class="dim">— languages ——————————————————————————————————————————————————————————————————</tspan>
+<tspan x="24" y="320"><tspan class="green">$</tspan> langs --breakdown</tspan>
+
+<!-- ===================== EDIT LANGUAGE LEGEND BELOW ======================= -->
+<!-- Update the percentages and the bar segment widths above to match.       -->
+<!-- Bar total width is 832px. Segment widths = percentage * 8.32            -->
+
+<tspan x="24" y="368">  <tspan fill="#3572A5">●</tspan><tspan fill="#787c99"> Python 46%</tspan><tspan class="dim">   </tspan><tspan fill="#b07219">●</tspan><tspan fill="#787c99"> Java 24%</tspan><tspan class="dim">   </tspan><tspan fill="#2b7489">●</tspan><tspan fill="#787c99"> TypeScript 17%</tspan><tspan class="dim">   </tspan><tspan fill="#dea584">●</tspan><tspan fill="#787c99"> Rust 8%</tspan><tspan class="dim">   </tspan><tspan fill="#565f89">●</tspan><tspan fill="#787c99"> Other 5%</tspan></tspan>
+
+<!-- ===================== END LANGUAGE LEGEND ============================== -->
+
+<tspan x="24" y="400" class="dim">— stats ——————————————————————————————————————————————————————————————————————————</tspan>
+<tspan x="24" y="424"><tspan class="green">$</tspan> stats</tspan>
+<tspan x="24" y="446">  <tspan class="dim">commits </tspan><tspan id="commit_data">1,336</tspan><tspan class="dim">   loc </tspan><tspan id="loc_data">485,977</tspan><tspan class="dim"> (</tspan><tspan class="green" id="loc_add">833,137</tspan><tspan class="green">++</tspan><tspan class="dim"> / </tspan><tspan class="red" id="loc_del">347,160</tspan><tspan class="red">--</tspan><tspan class="dim">)</tspan></tspan>
+
 </text>
 </svg>
