@@ -68,7 +68,7 @@ text, tspan {white-space: pre;}
 
 <tspan x="24" y="400" class="dim">— stats ——————————————————————————————————————————————————————————————————————————</tspan>
 <tspan x="24" y="424"><tspan class="green">$</tspan> stats</tspan>
-<tspan x="24" y="446">  <tspan class="dim">commits </tspan><tspan id="commit_data">1,336</tspan><tspan class="dim">   loc </tspan><tspan id="loc_data">485,977</tspan><tspan class="dim"> (</tspan><tspan class="green" id="loc_add">833,137</tspan><tspan class="green">++</tspan><tspan class="dim"> / </tspan><tspan class="red" id="loc_del">347,160</tspan><tspan class="red">--</tspan><tspan class="dim">)</tspan></tspan>
+<tspan x="24" y="446">  <tspan class="dim">commits </tspan><tspan id="commit_data">1,345</tspan><tspan class="dim">   loc </tspan><tspan id="loc_data">487,145</tspan><tspan class="dim"> (</tspan><tspan class="green" id="loc_add">834,772</tspan><tspan class="green">++</tspan><tspan class="dim"> / </tspan><tspan class="red" id="loc_del">347,627</tspan><tspan class="red">--</tspan><tspan class="dim">)</tspan></tspan>
 
 </text>
 </svg>
