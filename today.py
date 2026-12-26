@@ -16,7 +16,12 @@ USER_NAME = os.environ['USER_NAME'] # 'olliefrost'
 # would otherwise massively inflate the additions/deletions churn.
 # A bare 'owner' entry (no slash) skips every repo under that user/org.
 EXCLUDED_REPOS = {r.strip() for r in os.environ.get('EXCLUDED_REPOS', '').split(',') if r.strip()}
-QUERY_COUNT = {'user_getter': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0}
+QUERY_COUNT = {'user_getter': 0, 'recursive_loc': 0, 'graph_commits': 0, 'loc_query': 0, 'language_query': 0}
+# Markup and notebooks (mostly saved outputs) would drown out actual code
+EXCLUDED_LANGUAGES = {'Jupyter Notebook', 'HTML', 'CSS', 'TeX'}
+LANGUAGE_SLOTS = 5 # named languages shown in the SVGs, followed by 'Other'
+BAR_X, BAR_WIDTH = 24, 832
+
 
 
 def cache_filename():
@@ -249,9 +254,80 @@ def force_close_file(data, cache_comment):
     print('There was an error while writing to the cache file. The file,', filename, 'has had the partial data saved and closed.')
 
 
-def svg_overwrite(filename, commit_data, loc_data):
+def language_query():
     """
-    Parse SVG files and update the stats elements with current values
+    Returns {language: [bytes, colour]} summed over the non-fork repositories I own
+    """
+    query = '''
+    query ($login: String!, $cursor: String) {
+        user(login: $login) {
+            repositories(first: 60, after: $cursor, ownerAffiliations: OWNER, isFork: false) {
+                nodes {
+                    nameWithOwner
+                    languages(first: 100) {
+                        edges {
+                            size
+                            node {
+                                name
+                                color
+                            }
+                        }
+                    }
+                }
+                pageInfo {
+                    endCursor
+                    hasNextPage
+                }
+            }
+        }
+    }'''
+    totals = {}
+    cursor = None
+    while True:
+        query_count('language_query')
+        request = simple_request(language_query.__name__, query, {'login': USER_NAME, 'cursor': cursor})
+        repos = request.json()['data']['user']['repositories']
+        for repo in repos['nodes']:
+            if is_excluded(repo['nameWithOwner']): continue
+            for edge in repo['languages']['edges']:
+                name = edge['node']['name']
+                if name in EXCLUDED_LANGUAGES: continue
+                totals.setdefault(name, [0, edge['node']['color']])[0] += edge['size']
+        if not repos['pageInfo']['hasNextPage']:
+            return totals
+        cursor = repos['pageInfo']['endCursor']
+
+
+def language_breakdown(totals):
+    """
+    Returns [(name, percentage, colour)] for the top languages, then 'Other' as the remainder to 100
+    """
+    total_bytes = sum(size for size, _ in totals.values())
+    top = sorted(totals.items(), key=lambda item: item[1][0], reverse=True)[:LANGUAGE_SLOTS]
+    breakdown = [(name, round(100 * size / total_bytes), colour) for name, (size, colour) in top]
+    return breakdown + [('Other', 100 - sum(percent for _, percent, _ in breakdown), None)]
+
+
+def language_overwrite(root, breakdown):
+    """
+    Updates the language bar and legend. A colour of None keeps the SVG's own theme colour
+    """
+    start = 0
+    for index, (name, percent, colour) in enumerate(breakdown):
+        left, right = (round(BAR_WIDTH * edge / 100) for edge in (start, start + percent))
+        bar = root.find(f".//*[@id='lang_bar_{index}']")
+        bar.set('x', str(BAR_X + left))
+        bar.set('width', str(right - left))
+        if colour:
+            bar.set('fill', colour)
+            root.find(f".//*[@id='lang_dot_{index}']").set('fill', colour)
+        find_and_replace(root, f'lang_text_{index}', f' {name} {percent}%')
+        start += percent
+
+
+def svg_overwrite(filename, commit_data, loc_data, languages):
+    """
+    Parse SVG files and update the stats and language elements with current values
     """
     tree = etree.parse(filename)
     root = tree.getroot()
@@ -260,6 +336,7 @@ def svg_overwrite(filename, commit_data, loc_data):
     find_and_replace(root, 'loc_data', loc_total)
     find_and_replace(root, 'loc_add', loc_add)
     find_and_replace(root, 'loc_del', loc_del)
+    language_overwrite(root, languages)
     tree.write(filename, encoding='utf-8', xml_declaration=True)
 
 
@@ -346,16 +423,19 @@ if __name__ == '__main__':
     total_loc, loc_time = perf_counter(loc_query, ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'], 7)
     formatter('LOC (cached)', loc_time) if total_loc[-1] else formatter('LOC (no cache)', loc_time)
     commit_data, commit_time = perf_counter(commit_counter, 7)
+    language_totals, language_time = perf_counter(language_query)
+    formatter('languages', language_time)
+    languages = language_breakdown(language_totals)
 
     for index in range(len(total_loc)-1): total_loc[index] = '{:,}'.format(total_loc[index]) # format added, deleted, and total LOC
 
-    svg_overwrite('dark_mode.svg', commit_data, total_loc[:-1])
-    svg_overwrite('light_mode.svg', commit_data, total_loc[:-1])
+    svg_overwrite('dark_mode.svg', commit_data, total_loc[:-1], languages)
+    svg_overwrite('light_mode.svg', commit_data, total_loc[:-1], languages)
 
     # move cursor to override 'Calculation times:' with 'Total function time:' and the total function time, then move cursor back
     print('\033[F\033[F\033[F\033[F\033[F\033[F\033[F',
-        '{:<21}'.format('Total function time:'), '{:>11}'.format('%.4f' % (user_time + loc_time + commit_time)),
+        '{:<21}'.format('Total function time:'), '{:>11}'.format('%.4f' % (user_time + loc_time + commit_time + language_time)),
         ' s \033[E\033[E\033[E\033[E\033[E\033[E\033[E', sep='')
 
     print('Total GitHub GraphQL API calls:', '{:>3}'.format(sum(QUERY_COUNT.values())))
-    for funct_name, count in QUERY_COUNT.items(): print('{:<28}'.format('   ' + funct_name + ':'), '{:>6}'.format(count))
+    for funct_name, count in QUERY_COUNT.items(): print('{:<28}'.format('   ' + funct_name + ':'), '{:>6}'.format(count))

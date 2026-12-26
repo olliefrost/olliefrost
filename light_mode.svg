@@ -26,11 +26,12 @@ text, tspan {white-space: pre;}
 
 <!-- Language bar -->
 <rect x="24" y="340" width="832" height="10" rx="5" fill="#c8c9ce"/>
-<rect x="24" y="340" width="383" height="10" rx="5" fill="#3572A5"/>
-<rect x="407" y="340" width="200" height="10" fill="#b07219"/>
-<rect x="607" y="340" width="141" height="10" fill="#2b7489"/>
-<rect x="748" y="340" width="67" height="10" fill="#dea584"/>
-<rect x="815" y="340" width="41" height="10" rx="5" fill="#9699a3"/>
+<rect id="lang_bar_0" x="24" y="340" width="391" height="10" rx="5" fill="#3178c6"/>
+<rect id="lang_bar_1" x="415" y="340" width="83" height="10" fill="#7355dd"/>
+<rect id="lang_bar_2" x="498" y="340" width="75" height="10" fill="#f1e05a"/>
+<rect id="lang_bar_3" x="573" y="340" width="67" height="10" fill="#3572A5"/>
+<rect id="lang_bar_4" x="640" y="340" width="58" height="10" fill="#b07219"/>
+<rect id="lang_bar_5" x="698" y="340" width="158" height="10" rx="5" fill="#9699a3"/>
 
 <!-- Content -->
 <text x="24" y="48" fill="#343b58">
@@ -43,13 +44,13 @@ text, tspan {white-space: pre;}
 <!-- ===================== WORK ENTRIES ===================== -->
 <!-- Markers: green + = done, orange > = in progress, blue ~ = exploring     -->        
 
-<tspan x="24" y="122">  <tspan class="orange">></tspan> building the friend group prediction market app Brier</tspan>
+<tspan x="24" y="122">  <tspan class="orange">&gt;</tspan> building the friend group prediction market app Brier</tspan>
 <tspan x="24" y="142" class="dim">    markets, scoring, competition</tspan>
 
 <tspan x="24" y="168">  <tspan class="green">+</tspan> university winter exam period completed</tspan>
 <tspan x="24" y="188" class="dim">    data, intro to ai, plc</tspan>
 
-<tspan x="24" y="214">  <tspan class="orange">></tspan> optimising and building personal tooling</tspan>
+<tspan x="24" y="214">  <tspan class="orange">&gt;</tspan> optimising and building personal tooling</tspan>
 <tspan x="24" y="234" class="dim">    agent workflows, tailscale, t3 code</tspan>
 
 <tspan x="24" y="260">  <tspan class="blue">~</tspan> exploring languages and tracking tech news</tspan>
@@ -59,11 +60,9 @@ text, tspan {white-space: pre;}
 <tspan x="24" y="296" class="dim">— languages ——————————————————————————————————————————————————————————————————</tspan>
 <tspan x="24" y="320"><tspan class="green">$</tspan> langs --breakdown</tspan>
 
-<!-- ===================== EDIT LANGUAGE LEGEND BELOW ======================= -->
-<!-- Update the percentages and the bar segment widths above to match.       -->
-<!-- Bar total width is 832px. Segment widths = percentage * 8.32            -->
+<!-- ===================== LANGUAGE LEGEND (updated by today.py) ============ -->
 
-<tspan x="24" y="368">  <tspan fill="#3572A5">●</tspan><tspan fill="#6172b0"> Python 46%</tspan><tspan class="dim">   </tspan><tspan fill="#b07219">●</tspan><tspan fill="#6172b0"> Java 24%</tspan><tspan class="dim">   </tspan><tspan fill="#2b7489">●</tspan><tspan fill="#6172b0"> TypeScript 17%</tspan><tspan class="dim">   </tspan><tspan fill="#dea584">●</tspan><tspan fill="#6172b0"> Rust 8%</tspan><tspan class="dim">   </tspan><tspan fill="#9699a3">●</tspan><tspan fill="#6172b0"> Other 5%</tspan></tspan>
+<tspan x="24" y="368">  <tspan id="lang_dot_0" fill="#3178c6">●</tspan><tspan id="lang_text_0" fill="#6172b0"> TypeScript 47%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_1" fill="#7355dd">●</tspan><tspan id="lang_text_1" fill="#6172b0"> C# 10%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_2" fill="#f1e05a">●</tspan><tspan id="lang_text_2" fill="#6172b0"> JavaScript 9%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_3" fill="#3572A5">●</tspan><tspan id="lang_text_3" fill="#6172b0"> Python 8%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_4" fill="#b07219">●</tspan><tspan id="lang_text_4" fill="#6172b0"> Java 7%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_5" fill="#9699a3">●</tspan><tspan id="lang_text_5" fill="#6172b0"> Other 19%</tspan></tspan>
 
 <!-- ===================== END LANGUAGE LEGEND ============================== -->
 
