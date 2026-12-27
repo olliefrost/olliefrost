@@ -29,9 +29,9 @@ text, tspan {white-space: pre;}
 <rect id="lang_bar_0" x="24" y="340" width="391" height="10" rx="5" fill="#3178c6"/>
 <rect id="lang_bar_1" x="415" y="340" width="83" height="10" fill="#7355dd"/>
 <rect id="lang_bar_2" x="498" y="340" width="75" height="10" fill="#f1e05a"/>
-<rect id="lang_bar_3" x="573" y="340" width="67" height="10" fill="#3572A5"/>
-<rect id="lang_bar_4" x="640" y="340" width="58" height="10" fill="#b07219"/>
-<rect id="lang_bar_5" x="698" y="340" width="158" height="10" rx="5" fill="#565f89"/>
+<rect id="lang_bar_3" x="573" y="340" width="58" height="10" fill="#3572A5"/>
+<rect id="lang_bar_4" x="631" y="340" width="59" height="10" fill="#b07219"/>
+<rect id="lang_bar_5" x="690" y="340" width="166" height="10" rx="5" fill="#565f89"/>
 
 <!-- Content -->
 <text x="24" y="48" fill="#c0caf5">
@@ -62,13 +62,13 @@ text, tspan {white-space: pre;}
 
 <!-- ===================== LANGUAGE LEGEND (updated by today.py) ============ -->
 
-<tspan x="24" y="368">  <tspan id="lang_dot_0" fill="#3178c6">●</tspan><tspan id="lang_text_0" fill="#787c99"> TypeScript 47%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_1" fill="#7355dd">●</tspan><tspan id="lang_text_1" fill="#787c99"> C# 10%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_2" fill="#f1e05a">●</tspan><tspan id="lang_text_2" fill="#787c99"> JavaScript 9%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_3" fill="#3572A5">●</tspan><tspan id="lang_text_3" fill="#787c99"> Python 8%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_4" fill="#b07219">●</tspan><tspan id="lang_text_4" fill="#787c99"> Java 7%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_5" fill="#565f89">●</tspan><tspan id="lang_text_5" fill="#787c99"> Other 19%</tspan></tspan>
+<tspan x="24" y="368">  <tspan id="lang_dot_0" fill="#3178c6">●</tspan><tspan id="lang_text_0" fill="#787c99"> TypeScript 47%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_1" fill="#7355dd">●</tspan><tspan id="lang_text_1" fill="#787c99"> C# 10%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_2" fill="#f1e05a">●</tspan><tspan id="lang_text_2" fill="#787c99"> JavaScript 9%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_3" fill="#3572A5">●</tspan><tspan id="lang_text_3" fill="#787c99"> Python 7%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_4" fill="#b07219">●</tspan><tspan id="lang_text_4" fill="#787c99"> Java 7%</tspan><tspan class="dim">  </tspan><tspan id="lang_dot_5" fill="#565f89">●</tspan><tspan id="lang_text_5" fill="#787c99"> Other 20%</tspan></tspan>
 
 <!-- ===================== END LANGUAGE LEGEND ============================== -->
 
 <tspan x="24" y="400" class="dim">— stats ——————————————————————————————————————————————————————————————————————————</tspan>
 <tspan x="24" y="424"><tspan class="green">$</tspan> stats</tspan>
-<tspan x="24" y="446">  <tspan class="dim">commits </tspan><tspan id="commit_data">1,346</tspan><tspan class="dim"> lines </tspan><tspan id="loc_data">487,145</tspan><tspan class="dim"> (</tspan><tspan class="green" id="loc_add">834,780</tspan><tspan class="green">++</tspan><tspan class="dim"> / </tspan><tspan class="red" id="loc_del">347,635</tspan><tspan class="red">--</tspan><tspan class="dim">)</tspan></tspan>
+<tspan x="24" y="446">  <tspan class="dim">commits </tspan><tspan id="commit_data">1,351</tspan><tspan class="dim"> lines </tspan><tspan id="loc_data">491,906</tspan><tspan class="dim"> (</tspan><tspan class="green" id="loc_add">843,420</tspan><tspan class="green">++</tspan><tspan class="dim"> / </tspan><tspan class="red" id="loc_del">351,514</tspan><tspan class="red">--</tspan><tspan class="dim">)</tspan></tspan>
 
 </text>
 </svg>
